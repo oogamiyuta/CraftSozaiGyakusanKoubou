@@ -125,6 +125,16 @@ Public Module SelfTestRunner
             Check("入力行解析: 3件に合算(板材6・棒4・原木2)",
                   parsed.Count = 3 AndAlso Eq(parsed(0).Qty, 6) AndAlso Eq(parsed(1).Qty, 4) AndAlso Eq(parsed(2).Qty, 2),
                   parsed.Count & "件")
+            ' 自社広告バナー: 項目検証
+            Dim adItems = HouseAds.CommonItems()
+            Check("自社広告: 共通項目が1件以上", adItems.Count >= 1, adItems.Count & "件")
+            Check("自社広告: 全項目がhttpsで文面あり", HouseAds.Validate(adItems).Count = 0,
+                  String.Join(";", HouseAds.Validate(adItems)))
+            Check("自社広告: 空リストはエラー",
+                  HouseAds.Validate(New List(Of HouseAdItem)()).Count = 1, "")
+            Check("自社広告: http URLはエラー",
+                  HouseAds.Validate(New List(Of HouseAdItem) From {
+                      New HouseAdItem("x", "http://example.com/")}).Count = 1, "")
         Catch ex As Exception
             Check("例外なし", False, ex.Message)
         End Try

@@ -30,6 +30,11 @@ Public Class MainForm
         Font = New Font("Yu Gothic UI", 10)
         StartPosition = FormStartPosition.CenterScreen
         BuildLayout()
+        Dim adItems = HouseAds.CommonItems()
+        adItems.Insert(0, New HouseAdItem("有料版では複数目標の合算・毎分生産モード・CSV書き出し・ゲーム別プロファイルが使えます(980円・買い切り・広告なし) BOOTHで見る", "https://yuta-vtuber.booth.pm/"))
+        Dim adBanner As New HouseAdBanner(adItems)
+        Controls.Add(adBanner)
+        adBanner.BringToFront()
         RefreshRecipeList()
         _bookNameBox.Text = _book.Name
     End Sub
@@ -130,7 +135,7 @@ Public Class MainForm
 
         MakeLabel("逆算結果(原材料が上。余りは端数の再利用分)", 424, 194, 460)
         _grid.Location = New Point(424, 218)
-        _grid.Size = New Size(574, 470)
+        _grid.Size = New Size(574, 414)
         _grid.AllowUserToAddRows = False
         _grid.AllowUserToDeleteRows = False
         _grid.ReadOnly = True
@@ -150,7 +155,7 @@ Public Class MainForm
         Next
         Controls.Add(_grid)
 
-        _statusLabel.Location = New Point(424, 698)
+        _statusLabel.Location = New Point(424, 642)
         _statusLabel.Size = New Size(574, 66)
         Controls.Add(_statusLabel)
     End Sub
